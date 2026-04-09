@@ -1,0 +1,17 @@
+{
+  "name": "energy-cctv-bot",
+  "version": "1.0.0",
+  "description": "Smart WhatsApp Agent for ENERGY CCTV",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "dependencies": {
+    "axios": "^1.6.2",
+    "qrcode-terminal": "^0.12.0",
+    "whatsapp-web.js": "^1.23.0"
+  },
+  "author": "ENERGY CCTV",
+  "license": "MIT"
+}
