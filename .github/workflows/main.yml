@@ -1,0 +1,26 @@
+name: Deploy ENERGY CCTV WhatsApp Bot
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Deploy to VPS Server via SSH
+        uses: appleboy/ssh-action@v1.0.0
+        with:
+          host: ${{ secrets.SERVER_IP }}
+          username: ${{ secrets.SERVER_USER }}
+          password: ${{ secrets.SERVER_PASSWORD }}
+          script: |
+            cd /path/to/your/bot/folder
+            git pull origin main
+            npm install
+            pm2 restart energy-cctv-bot || pm2 start index.js --name "energy-cctv-bot"
